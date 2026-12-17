@@ -33,7 +33,6 @@ macOS **System Data** quietly balloons on developer machines due to old iOS Simu
 
 > <img width="475" height="310" alt="Screenshot 2026-12-17 at 10 29 26 PM" src="https://github.com/user-attachments/assets/9bcd56a9-b936-43a1-89cf-646a91d6d019" />
 
-![Uploading Screenshot 2026-12-17 at 10.29.26 PM.png…]()
 
 
 ## Requirements
