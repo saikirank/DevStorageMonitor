@@ -31,7 +31,8 @@ macOS **System Data** quietly balloons on developer machines due to old iOS Simu
 
 ## Screenshots
 
-> *Tip: Drag and drop your menu bar screenshot here in GitHub's README editor to replace this line!*
+> ![Uploading Screenshot 2026-12-17 at 10.29.26 PM.png…]()
+
 
 ## Requirements
 
