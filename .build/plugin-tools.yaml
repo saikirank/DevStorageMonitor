@@ -1,0 +1,66 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "DevCleaner-arm64-apple-macosx15.0-release.exe": ["<DevCleaner-arm64-apple-macosx15.0-release.exe>"]
+  "DevCleaner-arm64-apple-macosx15.0-release.module": ["<DevCleaner-arm64-apple-macosx15.0-release.module>"]
+  "PackageStructure": ["<PackageStructure>"]
+  "main": ["<DevCleaner-arm64-apple-macosx15.0-release.exe>","<DevCleaner-arm64-apple-macosx15.0-release.module>"]
+  "test": ["<DevCleaner-arm64-apple-macosx15.0-release.exe>","<DevCleaner-arm64-apple-macosx15.0-release.module>"]
+default: "main"
+nodes:
+  "/Users/saikirank/Downloads/DevCleaner 2/Sources/DevCleaner/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+commands:
+  "/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/saikirank/Downloads/DevCleaner 2/Sources/DevCleaner/DevCleanerApp.swift","/Users/saikirank/Downloads/DevCleaner 2/Sources/DevCleaner/Models.swift","/Users/saikirank/Downloads/DevCleaner 2/Sources/DevCleaner/Providers.swift"]
+    outputs: ["/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/sources"]
+    description: "Write auxiliary file /Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/sources"
+
+  "/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/DevCleanerApp.swift.o","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/Models.swift.o","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/Providers.swift.o"]
+    outputs: ["/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.product/Objects.LinkFileList"
+
+  "/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"]
+    outputs: ["/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"
+
+  "<DevCleaner-arm64-apple-macosx15.0-release.exe>":
+    tool: phony
+    inputs: ["/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner"]
+    outputs: ["<DevCleaner-arm64-apple-macosx15.0-release.exe>"]
+
+  "<DevCleaner-arm64-apple-macosx15.0-release.module>":
+    tool: phony
+    inputs: ["/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/DevCleanerApp.swift.o","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/Models.swift.o","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/Providers.swift.o","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/Modules/DevCleaner.swiftmodule"]
+    outputs: ["<DevCleaner-arm64-apple-macosx15.0-release.module>"]
+
+  "C.DevCleaner-arm64-apple-macosx15.0-release.exe":
+    tool: shell
+    inputs: ["/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/DevCleanerApp.swift.o","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/Models.swift.o","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/Providers.swift.o","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.product/Objects.LinkFileList"]
+    outputs: ["/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner"]
+    description: "Linking ./.build/arm64-apple-macosx/release/DevCleaner"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-L","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release","-o","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner","-module-name","DevCleaner","-Xlinker","-no_warn_duplicate_libraries","-emit-executable","-Xlinker","-dead_strip","-Xlinker","-alias","-Xlinker","_DevCleaner_main","-Xlinker","_main","-Xlinker","-rpath","-Xlinker","@loader_path","@/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.product/Objects.LinkFileList","-target","arm64-apple-macosx14.0","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g"]
+
+  "C.DevCleaner-arm64-apple-macosx15.0-release.module":
+    tool: shell
+    inputs: ["/Users/saikirank/Downloads/DevCleaner 2/Sources/DevCleaner/DevCleanerApp.swift","/Users/saikirank/Downloads/DevCleaner 2/Sources/DevCleaner/Models.swift","/Users/saikirank/Downloads/DevCleaner 2/Sources/DevCleaner/Providers.swift","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/sources"]
+    outputs: ["/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/DevCleanerApp.swift.o","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/Models.swift.o","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/Providers.swift.o","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/Modules/DevCleaner.swiftmodule"]
+    description: "Compiling Swift Module 'DevCleaner' (3 sources)"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-module-name","DevCleaner","-emit-dependencies","-emit-module","-emit-module-path","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/Modules/DevCleaner.swiftmodule","-output-file-map","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/output-file-map.json","-whole-module-optimization","-num-threads","8","-c","@/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/sources","-I","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/Modules","-target","arm64-apple-macosx14.0","-O","-j8","-DSWIFT_PACKAGE","-module-cache-path","/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","DevCleaner_main","-color-diagnostics","-swift-version","5","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g","-Xcc","-isysroot","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-Xcc","-fPIC","-Xcc","-g","-package-name","devcleaner_2"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/Users/saikirank/Downloads/DevCleaner 2/Sources/DevCleaner/","/Users/saikirank/Downloads/DevCleaner 2/Package.swift","/Users/saikirank/Downloads/DevCleaner 2/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+

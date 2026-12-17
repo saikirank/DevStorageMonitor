@@ -1,0 +1,22 @@
+{
+  "": {
+    "dependencies": "/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/DevCleaner.d",
+    "object": "/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/DevCleaner.o",
+    "swift-dependencies": "/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/master.swiftdeps"
+  },
+  "/Users/saikirank/Downloads/DevCleaner 2/Sources/DevCleaner/DevCleanerApp.swift": {
+    "object": "/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/DevCleanerApp.swift.o",
+    "swiftmodule": "/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/DevCleanerApp~partial.swiftmodule",
+    "swift-dependencies": "/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/DevCleanerApp.swiftdeps"
+  },
+  "/Users/saikirank/Downloads/DevCleaner 2/Sources/DevCleaner/Models.swift": {
+    "object": "/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/Models.swift.o",
+    "swiftmodule": "/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/Models~partial.swiftmodule",
+    "swift-dependencies": "/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/Models.swiftdeps"
+  },
+  "/Users/saikirank/Downloads/DevCleaner 2/Sources/DevCleaner/Providers.swift": {
+    "object": "/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/Providers.swift.o",
+    "swiftmodule": "/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/Providers~partial.swiftmodule",
+    "swift-dependencies": "/Users/saikirank/Downloads/DevCleaner 2/.build/arm64-apple-macosx/release/DevCleaner.build/Providers.swiftdeps"
+  }
+}

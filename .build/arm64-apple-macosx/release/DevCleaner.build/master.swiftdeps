@@ -1,0 +1,8 @@
+version: "Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)"
+options: "6b6b26dd13ab0a48359f48bfdac8d84e6892953238036124dfa2761866eafcc6"
+build_start_time: [1797525527, 733421000]
+build_end_time: [1797525530, 185583000]
+inputs:
+  "/Users/saikirank/Downloads/DevCleaner 2/Sources/DevCleaner/DevCleanerApp.swift": [1797525449, 262232085]
+  "/Users/saikirank/Downloads/DevCleaner 2/Sources/DevCleaner/Models.swift": [1797375764, 0]
+  "/Users/saikirank/Downloads/DevCleaner 2/Sources/DevCleaner/Providers.swift": [1797375764, 0]
