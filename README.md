@@ -31,7 +31,7 @@ macOS **System Data** quietly balloons on developer machines due to old iOS Simu
 
 ## Screenshots
 
-<img width="475" height="310" alt="Screenshot 2026-12-17 at 10 29 26 PM" src="https://github.com/user-attachments/assets/efa442d9-c119-47a1-ba37-d023695dae75" />
+> *Tip: Drag and drop your menu bar screenshot here in GitHub's README editor to replace this line!*
 
 ## Requirements
 
@@ -43,23 +43,25 @@ macOS **System Data** quietly balloons on developer machines due to old iOS Simu
 ### Option 1: Run from Xcode or Terminal
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/saikirank/DevStorageMonitor.git](https://github.com/saikirank/DevStorageMonitor.git)
+   git clone https://github.com/saikirank/DevStorageMonitor.git
    cd DevStorageMonitor
-   
-Double-click Package.swift to open in Xcode and press Cmd + R, or run directly from Terminal:
+   ```
+2. Double-click `Package.swift` to open in Xcode and press **`Cmd + R`**, or run directly from Terminal:
+   ```bash
+   swift run
+   ```
 
-Bash
-swift run
-Option 2: Install as a Standalone Menu Bar App (No Xcode Needed)
-Run this from inside the project folder to compile a release build, wrap it as a Dock-free .app bundle, sign it, and launch it:
+### Option 2: Install as a Standalone Menu Bar App (No Xcode Needed)
+Run this from inside the project folder to compile a release build, wrap it as a Dock-free `.app` bundle, sign it, and launch it:
 
+```bash
 swift build -c release
 mkdir -p /Applications/DevStorageMonitor.app/Contents/MacOS
 cp "$(swift build -c release --show-bin-path)/DevCleaner" /Applications/DevStorageMonitor.app/Contents/MacOS/DevStorageMonitor
 
 cat << 'EOF' > /Applications/DevStorageMonitor.app/Contents/Info.plist
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "[http://www.apple.com/DTDs/PropertyList-1.0.dtd](http://www.apple.com/DTDs/PropertyList-1.0.dtd)">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
     <key>CFBundleExecutable</key>
@@ -80,21 +82,25 @@ EOF
 
 codesign --force --deep --sign - /Applications/DevStorageMonitor.app
 open /Applications/DevStorageMonitor.app
+```
 
-To start it automatically on login, go to System Settings → General → Login Items & Extensions → Open at Login, click +, and select /Applications/DevStorageMonitor.app.
+To start it automatically on login, go to **System Settings → General → Login Items & Extensions → Open at Login**, click **`+`**, and select **`/Applications/DevStorageMonitor.app`**.
 
-Permissions & Troubleshooting
-Downloads / Documents not showing up: When running as a standalone app, macOS will prompt for folder access. Click Allow, then click the Refresh icon (or reopen the popover). You can also grant access anytime under System Settings → Privacy & Security → Files and Folders.
+## Permissions & Troubleshooting
 
-Updating after code changes:
-killall DevStorageMonitor 2>/dev/null || true
-swift build -c release
-cp "$(swift build -c release --show-bin-path)/DevCleaner" /Applications/DevStorageMonitor.app/Contents/MacOS/DevStorageMonitor
-codesign --force --deep --sign - /Applications/DevStorageMonitor.app
-open /Applications/DevStorageMonitor.app
+- **`Downloads` / `Documents` not showing up:** When running as a standalone app, macOS will prompt for folder access. Click **Allow**, then click the **Refresh** icon (or reopen the popover). You can also grant access anytime under **System Settings → Privacy & Security → Files and Folders**.
+- **Updating after code changes:**
+  ```bash
+  killall DevStorageMonitor 2>/dev/null || true
+  swift build -c release
+  cp "$(swift build -c release --show-bin-path)/DevCleaner" /Applications/DevStorageMonitor.app/Contents/MacOS/DevStorageMonitor
+  codesign --force --deep --sign - /Applications/DevStorageMonitor.app
+  open /Applications/DevStorageMonitor.app
+  ```
 
+## Architecture (SOLID)
 
-Architecture (SOLID)
+```text
 DevCleaner/
 ├── Package.swift
 ├── README.md
@@ -104,16 +110,16 @@ DevCleaner/
         ├── Models.swift          # CleanItem, SafetyLevel, CleanAction, CleanProvider protocol
         ├── Providers.swift       # Modular scanners + DiskHelper utilities
         └── DevCleanerApp.swift   # @Observable ViewModel, recursive tree logic, MenuBarExtra UI
+```
 
-Single Responsibility: Each scanner handles one source (CuratedCacheProvider, LargeCacheDiscoveryProvider, SimulatorRuntimeProvider, LargeHomeFolderProvider).
+- **Single Responsibility:** Each scanner handles one source (`CuratedCacheProvider`, `LargeCacheDiscoveryProvider`, `SimulatorRuntimeProvider`, `LargeHomeFolderProvider`).
+- **Open/Closed:** Add new scanners (Homebrew, Docker, Gradle, etc.) by conforming a new struct to `CleanProvider` without touching the ViewModel or UI.
+- **Dependency Inversion:** `CleanerViewModel` depends only on `[any CleanProvider]`.
 
-Open/Closed: Add new scanners (Homebrew, Docker, Gradle, etc.) by conforming a new struct to CleanProvider without touching the ViewModel or UI.
+## Contributing
 
-Dependency Inversion: CleanerViewModel depends only on [any CleanProvider]
+Issues and PRs are welcome! Great first contributions include adding providers for **Homebrew caches**, **Docker**, **Gradle**, or **CocoaPods**.
 
+## License
 
-Contributing
-Issues and PRs are welcome! Great first contributions include adding providers for Homebrew caches, Docker, Gradle, or CocoaPods.
-
-License
 MIT — feel free to fork, modify, and share.
