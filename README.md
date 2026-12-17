@@ -1,4 +1,4 @@
-# DevStorageMonitor (DevCleaner) for macOS
+# DevStorageMonitor (DevCleaner/ Storage Monitoring/ clean up storage) for macOS
 
 ![macOS](https://img.shields.io/badge/macOS-14.0%2B-blue?logo=apple)
 ![Swift](https://img.shields.io/badge/Swift-5.9%2B-orange?logo=swift)
